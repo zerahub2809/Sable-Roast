@@ -97,3 +97,11 @@ body{font-size:15px}
 /* Quiet developer credit, aligned with the existing footer details. */
 .footer-bottom .developer-credit{display:block;color:#b8aa9d;font-size:10px;letter-spacing:.06em;text-transform:none}
 @media(max-width:650px){.footer-bottom .developer-credit{font-size:10px}}
+
+/* Use inline SVG arrows for CTAs so mobile platforms do not emoji-render the icon. */
+.button-arrow{display:inline-flex;flex:0 0 16px;width:16px;height:16px;align-items:center;justify-content:center;padding:0;font-size:0;transition:transform .2s ease}
+.button-arrow svg{display:block;width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.button:hover .button-arrow,.nav-cta:hover .button-arrow{transform:translate(2px,-2px)}
+.button:active .button-arrow,.nav-cta:active .button-arrow{transform:translate(1px,-1px)}
+.nav-cta .button-arrow{padding-left:0}
+@media(prefers-reduced-motion:reduce){.button-arrow{transition:none}}

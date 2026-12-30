@@ -3,6 +3,33 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <script>
+    (() => {
+      const navigation = performance.getEntriesByType?.('navigation')?.[0];
+      const legacyReload = performance.navigation?.type === 1;
+      const isReload = navigation ? navigation.type === 'reload' : legacyReload;
+      const isHome = location.pathname === '/' || location.pathname === '/index.html';
+      if (!isReload || !isHome || location.hash) return;
+
+      const canControlRestoration = 'scrollRestoration' in history;
+      if (canControlRestoration) history.scrollRestoration = 'manual';
+      window.addEventListener('pageshow', () => {
+        const scrollRoot = document.scrollingElement;
+        const previousBehavior = document.documentElement.style.scrollBehavior;
+        document.documentElement.style.scrollBehavior = 'auto';
+        if (scrollRoot) {
+          scrollRoot.scrollTop = 0;
+          scrollRoot.scrollLeft = 0;
+        }
+        requestAnimationFrame(() => {
+          document.documentElement.style.scrollBehavior = previousBehavior;
+          if (canControlRestoration) {
+            requestAnimationFrame(() => { history.scrollRestoration = 'auto'; });
+          }
+        });
+      }, { once: true });
+    })();
+  </script>
   <meta name="theme-color" content="#211b18" />
   <meta name="description" content="Sable Roast — a more considered coffee experience." />
   <title>Sable Roast — A More Considered Coffee Experience</title>
@@ -22,7 +49,7 @@
     <button class="menu-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Open navigation"><span></span><span></span></button>
     <nav id="nav-links" class="nav-links" aria-label="Main navigation">
       <a href="#top">Home</a><a href="#menu">Menu</a><a href="#story">Our Story</a><a href="#coffee">Our Coffee</a><a href="#gallery">Gallery</a><a href="#contact">Contact</a>
-      <a class="nav-cta" href="#coffee">Explore coffee <span>↗</span></a>
+      <a class="nav-cta" href="#coffee">Explore coffee <span class="button-arrow" aria-hidden="true"><svg viewBox="0 0 16 16" focusable="false"><path d="M3.25 12.75 12.5 3.5m-7.25 0h7.25v7.25" /></svg></span></a>
     </nav>
   </header>
   <main>
@@ -33,7 +60,7 @@
         <p class="eyebrow hero-eyebrow">THE ART OF GOOD COFFEE</p>
         <h1 id="hero-title"><span class="hero-line">Breathe.</span><span class="hero-line">Process. <em>Cup.</em></span></h1>
         <p class="hero-description">Discover a more considered coffee experience, where craftsmanship meets the beauty of everyday moments.</p>
-        <div class="hero-actions"><a class="button button-light" href="#coffee">Explore our coffee <span>↗</span></a><a class="text-link" href="#story">Our story <span>↓</span></a></div>
+        <div class="hero-actions"><a class="button button-light" href="#coffee">Explore our coffee <span class="button-arrow" aria-hidden="true"><svg viewBox="0 0 16 16" focusable="false"><path d="M3.25 12.75 12.5 3.5m-7.25 0h7.25v7.25" /></svg></span></a><a class="text-link" href="#story">Our story <span>↓</span></a></div>
       </div>
       <div class="hero-foot"><span>SCROLL TO DISCOVER <b>↓</b></span></div>
     </section>
@@ -60,7 +87,7 @@
       <div class="gallery-title"><h2>Made of small <em>moments.</em></h2><p>A glimpse into the rituals, textures and details behind a good cup.</p></div>
       <div class="gallery-composition"><figure class="gallery-panel gp-one"><img src="/images/coffee-gallery/espresso-stream.jpg" alt="A stream of espresso flowing from a coffee machine" width="900" height="1100" loading="lazy" decoding="async" /></figure><figure class="gallery-panel gp-two"><img src="/images/coffee-gallery/coffee-maker-pour.jpg" alt="A coffee maker pouring a cup of espresso" width="900" height="1100" loading="lazy" decoding="async" /></figure><figure class="gallery-panel gp-three"><img src="/images/coffee-gallery/latte-art-closeup.jpg" alt="A barista pouring a leaf pattern into a coffee cup" width="900" height="1100" loading="lazy" decoding="async" /></figure><figure class="gallery-panel gp-four"><img src="/images/coffee-gallery/cup-and-beans.jpg" alt="A white coffee cup nestled among roasted coffee beans" width="900" height="1100" loading="lazy" decoding="async" /></figure></div>
     </section>
-    <section class="closing-section" id="contact"><div class="closing-inner"><h2>Make room for<br /><em>a better ritual.</em></h2><p>Discover a coffee experience worth coming back to.</p><a class="button button-light" href="#coffee">Explore our coffee <span>↗</span></a></div></section>
+    <section class="closing-section" id="contact"><div class="closing-inner"><h2>Make room for<br /><em>a better ritual.</em></h2><p>Discover a coffee experience worth coming back to.</p><a class="button button-light" href="#coffee">Explore our coffee <span class="button-arrow" aria-hidden="true"><svg viewBox="0 0 16 16" focusable="false"><path d="M3.25 12.75 12.5 3.5m-7.25 0h7.25v7.25" /></svg></span></a></div></section>
   </main>
   <footer class="footer"><a class="brand footer-brand" href="#top"><svg class="brand-mark" viewBox="0 0 44 44" aria-hidden="true"><path d="M13 31c0-5 6-6 6-11 0-3-2-4-2-7 0-2 1-4 3-6M24 35c0-5 7-7 7-13 0-4-3-5-3-9 0-2 1-4 3-6"/><path d="M10 36h25"/></svg><span class="brand-type">SABLE <i>ROAST</i></span></a><p class="footer-statement">A little more attention<br />in every cup.</p><nav class="footer-nav" aria-label="Footer navigation"><a href="#story">Our story</a><a href="#menu">Menu</a><a href="#coffee">Our coffee</a><a href="#gallery">Gallery</a></nav><div class="footer-bottom"><span>© <span id="year"></span> SABLE ROAST</span><span class="developer-credit">Created by ZERA HUB</span><a href="#top">BACK TO TOP ↑</a></div></footer>
 </body>
