@@ -1,4 +1,4 @@
-﻿const nav = document.querySelector('.nav');
+const nav = document.querySelector('.nav');
 const hero = document.querySelector('.hero');
 const copy = document.querySelector('.hero-copy');
 const toggle = document.querySelector('.menu-toggle');
@@ -29,9 +29,13 @@ toggle.addEventListener('click', () => {
   toggle.setAttribute('aria-label', open ? 'Open navigation' : 'Close navigation');
   links.classList.toggle('is-open', !open);
   nav.classList.toggle('nav-open', !open);
+  links.style.visibility = open ? '' : 'visible';
+  links.style.opacity = open ? '' : '1';
+  links.style.transform = open ? '' : 'none';
 });
 links.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
   toggle.setAttribute('aria-expanded', 'false'); toggle.setAttribute('aria-label', 'Open navigation');
   links.classList.remove('is-open'); nav.classList.remove('nav-open');
+  links.style.visibility = ''; links.style.opacity = ''; links.style.transform = '';
 }));
 document.querySelector('#year').textContent = new Date().getFullYear();
