@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#211b18" />
+  <meta name="description" content="Sable Roast — a more considered coffee experience." />
+  <title>Sable Roast — A More Considered Coffee Experience</title>
+  <link rel="icon" type="image/svg+xml" href="/images/brand-assets/sable-mark.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/src/style.css" />
+  <script type="module" src="/src/main.js"></script>
+</head>
+<body>
+  <header class="nav" id="top">
+    <a class="brand" href="#top" aria-label="Sable Roast home">
+      <svg class="brand-mark" viewBox="0 0 44 44" aria-hidden="true"><path d="M13 31c0-5 6-6 6-11 0-3-2-4-2-7 0-2 1-4 3-6M24 35c0-5 7-7 7-13 0-4-3-5-3-9 0-2 1-4 3-6"/><path d="M10 36h25"/></svg>
+      <span class="brand-type">SABLE <i>ROAST</i><small>A MORE CONSIDERED COFFEE EXPERIENCE</small></span>
+    </a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Open navigation"><span></span><span></span></button>
+    <nav id="nav-links" class="nav-links" aria-label="Main navigation">
+      <a href="#top">Home</a><a href="#menu">Menu</a><a href="#story">Our Story</a><a href="#coffee">Our Coffee</a><a href="#gallery">Gallery</a><a href="#contact">Contact</a>
+      <a class="nav-cta" href="#coffee">Explore coffee <span>↗</span></a>
+    </nav>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <video class="hero-video" poster="/images/brand-assets/hero-poster.svg" autoplay muted loop playsinline preload="auto" aria-hidden="true"><source src="/videos/coffee-hero.mp4" type="video/mp4" /></video>
+      <div class="hero-shade"></div>
+      <div class="hero-copy">
+        <p class="eyebrow hero-eyebrow">THE ART OF GOOD COFFEE <span></span> EST. IN THE EVERYDAY</p>
+        <h1 id="hero-title"><span class="hero-line">Breathe.</span><span class="hero-line">Process. <em>Cup.</em></span></h1>
+        <p class="hero-description">Discover a more considered coffee experience, where craftsmanship meets the beauty of everyday moments.</p>
+        <div class="hero-actions"><a class="button button-light" href="#coffee">Explore our coffee <span>↗</span></a><a class="text-link" href="#story">Our story <span>↓</span></a></div>
+      </div>
+      <div class="hero-foot"><span>CRAFTED WITH INTENTION</span><span>SCROLL TO DISCOVER <b>↓</b></span><span>01 — 04</span></div>
+    </section>
+    <div class="origin-line" aria-label="A considered approach"><span>ORIGIN</span><i></i><span>CRAFT</span><i></i><span>RITUAL</span><i></i><span>REPEAT</span></div>
+    <section class="story section-pad" id="story">
+      <div class="section-kicker"><span>01 / A QUIETER KIND OF RITUAL</span><span>OUR STORY</span></div>
+      <div class="story-grid">
+        <div><p class="eyebrow dark-eyebrow">GOOD THINGS TAKE THEIR TIME</p><h2>Make space<br />for <em>the moment.</em></h2></div>
+        <div class="story-text"><p>There is a small pause between the first aroma and the first sip. We think it deserves a little more attention.</p><p>Sable Roast is a point of view on coffee: thoughtful in its making, unhurried in its telling, and made to bring you back to the present.</p><a class="line-link" href="#menu">Discover our approach <span>↗</span></a></div>
+      </div>
+      <div class="story-rule"><span>LESS RUSH. MORE ROOM.</span><span>01 / 03</span></div>
+    </section>
+    <section class="menu-section section-pad" id="menu">
+      <div class="section-kicker"><span>02 / THE DAILY RITUAL</span><span>A MENU TO MAKE YOUR OWN</span></div>
+      <div class="menu-heading"><h2>Find your <em>kind of good.</em></h2><p>A few ways to settle into the moment.<br />Details will follow as our menu takes shape.</p></div>
+      <div class="menu-grid">
+        <article class="menu-card menu-card-one"><div class="menu-visual visual-one"><span class="visual-index">01</span><img class="menu-photo" src="/images/coffee-products/latte-art-pour.jpg" alt="A barista pours latte art into a white cup" width="1000" height="700" loading="lazy" decoding="async" style="object-position:50% 55%;" /><span class="visual-caption">A MOMENT, POURED</span></div><div class="menu-card-meta"><div><span class="eyebrow dark-eyebrow">THE FOUNDATIONS</span><h3>Espresso & coffee</h3></div><span class="arrow-round">↗</span></div><p>For the familiar, made with care.</p></article>
+        <article class="menu-card menu-card-two"><div class="menu-visual visual-two"><span class="visual-index">02</span><img class="menu-photo" src="/images/coffee-products/manual-pour-over.jpg" alt="A barista prepares a manual pour-over coffee" width="1000" height="700" loading="lazy" decoding="async" style="object-position:50% 50%;" /><span class="visual-caption">A LITTLE ROOM TO PLAY</span></div><div class="menu-card-meta"><div><span class="eyebrow dark-eyebrow">A NEW PERSPECTIVE</span><h3>Signature drinks</h3></div><span class="arrow-round">↗</span></div><p>Something considered, with a twist.</p></article>
+        <article class="menu-card menu-card-three"><div class="menu-visual visual-three"><span class="visual-index">03</span><img class="menu-photo" src="/images/coffee-products/milk-pour.jpg" alt="Milk is poured into a glass of coffee" width="1000" height="700" loading="lazy" decoding="async" style="object-position:50% 52%;" /><span class="visual-caption">MADE FOR THE PAUSE</span></div><div class="menu-card-meta"><div><span class="eyebrow dark-eyebrow">A LITTLE SOMETHING</span><h3>The pour</h3></div><span class="arrow-round">↗</span></div><p>A thoughtful pause, poured with care.</p></article>
+      </div>
+      <div class="menu-note"><span>THE MENU IS TAKING SHAPE</span><span>Specific offerings and availability will be shared here.</span></div>
+    </section>
+    <section class="coffee-section section-pad" id="coffee">
+      <div class="section-kicker light-kicker"><span>03 / THE COLLECTION</span><span>OUR COFFEE</span></div>
+      <div class="coffee-intro"><div class="coffee-intro-copy"><div><p class="eyebrow">A STUDY IN THE EVERYDAY</p><h2>Good coffee,<br /><em>given room.</em></h2></div><p>Each coffee has its own character. Our collection is being prepared; origin, tasting notes and availability will appear here when confirmed.</p></div><figure class="coffee-feature"><img src="/images/coffee-products/espresso-extraction.jpg" alt="Espresso extracting into a stainless steel cup" width="1200" height="850" loading="lazy" decoding="async" /><figcaption>THE CRAFT OF EXTRACTION</figcaption></figure></div>
+      <div class="coffee-list"><a href="#contact" class="coffee-row"><span class="coffee-number">01</span><span class="coffee-name">A considered beginning</span><span class="coffee-note">COLLECTION DETAILS COMING SOON</span><span class="coffee-arrow">↗</span></a><a href="#contact" class="coffee-row"><span class="coffee-number">02</span><span class="coffee-name">A softer afternoon</span><span class="coffee-note">COLLECTION DETAILS COMING SOON</span><span class="coffee-arrow">↗</span></a><a href="#contact" class="coffee-row"><span class="coffee-number">03</span><span class="coffee-name">Something to return to</span><span class="coffee-note">COLLECTION DETAILS COMING SOON</span><span class="coffee-arrow">↗</span></a></div>
+      <p class="coffee-footnote">Names are editorial placeholders. Coffee origins, tasting notes and prices have not been supplied.</p>
+    </section>
+    <section class="gallery-section section-pad" id="gallery">
+      <div class="section-kicker"><span>04 / A CLOSER LOOK</span><span>THE COFFEE EXPERIENCE</span></div>
+      <div class="gallery-title"><h2>Made of small <em>moments.</em></h2><p>A glimpse into the rituals, textures and details behind a good cup.</p></div>
+      <div class="gallery-composition"><figure class="gallery-panel gp-one"><span>THE PAUSE BEFORE</span><img src="/images/coffee-gallery/espresso-stream.jpg" alt="A stream of espresso flowing from a coffee machine" width="900" height="1100" loading="lazy" decoding="async" /><b>01</b></figure><figure class="gallery-panel gp-two"><span>WARMTH, HELD</span><img src="/images/coffee-gallery/coffee-maker-pour.jpg" alt="A coffee maker pouring a cup of espresso" width="900" height="1100" loading="lazy" decoding="async" /><b>02</b></figure><figure class="gallery-panel gp-three"><span>POURED WITH CARE</span><img src="/images/coffee-gallery/latte-art-closeup.jpg" alt="A barista pouring a leaf pattern into a coffee cup" width="900" height="1100" loading="lazy" decoding="async" /><b>03</b></figure><figure class="gallery-panel gp-four"><span>BACK TO THE MOMENT</span><img src="/images/coffee-gallery/cup-and-beans.jpg" alt="A white coffee cup nestled among roasted coffee beans" width="900" height="1100" loading="lazy" decoding="async" /><b>04</b></figure></div>
+      <p class="asset-note">Coffee preparation and serving photographs via Unsplash.</p>
+    </section>
+    <section class="closing-section" id="contact"><div class="closing-inner"><p class="eyebrow">A MORE CONSIDERED COFFEE EXPERIENCE</p><h2>Make room for<br /><em>a better ritual.</em></h2><p>Discover a coffee experience worth coming back to.</p><a class="button button-light" href="#coffee">Explore our coffee <span>↗</span></a></div><span class="closing-side">SABLE ROAST — ALWAYS IN GOOD TIME</span></section>
+  </main>
+  <footer class="footer"><a class="brand footer-brand" href="#top"><svg class="brand-mark" viewBox="0 0 44 44" aria-hidden="true"><path d="M13 31c0-5 6-6 6-11 0-3-2-4-2-7 0-2 1-4 3-6M24 35c0-5 7-7 7-13 0-4-3-5-3-9 0-2 1-4 3-6"/><path d="M10 36h25"/></svg><span class="brand-type">SABLE <i>ROAST</i><small>A MORE CONSIDERED COFFEE EXPERIENCE</small></span></a><p class="footer-statement">A little more attention<br />in every cup.</p><nav class="footer-nav" aria-label="Footer navigation"><a href="#story">Our story</a><a href="#menu">Menu</a><a href="#coffee">Our coffee</a><a href="#gallery">Gallery</a></nav><div class="footer-bottom"><span>© <span id="year"></span> SABLE ROAST</span><span>CRAFTED WITH INTENTION</span><a href="#top">BACK TO TOP ↑</a></div></footer>
+</body>
+</html>
+
+
+
